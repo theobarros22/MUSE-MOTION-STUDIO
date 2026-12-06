@@ -11,23 +11,33 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from vollare import entrega, qa
+# P0: `vollare` é externo e não está neste repo — fallback local via ffmpeg.
+try:
+    from vollare import entrega, qa
+except ImportError:  # clone limpo / Linux / CI
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from vollare_compat import entrega, qa
+    from vollare_compat import carregar_fonte
+else:
+    from vollare_compat import carregar_fonte
 
 FONT_HEAD = str(REPO_ROOT / "super_motor" / "motores" / "narrado_colagem" / "fonts" / "Anton-Regular.ttf")
 FONT_MONO = str(REPO_ROOT / "super_motor" / "motores" / "narrado_colagem" / "fonts" / "CourierPrime-Bold.ttf")
 FONT_SUB = str(REPO_ROOT / "docs" / "propostas" / "motor_reels" / "fonts" / "Poppins-Bold.ttf")
 
-SOM_ROOT = Path(r"L:\bibliotecas\SOM")
+# Caminho da biblioteca de som pode ser sobrescrito por env (Linux/CI).
+SOM_ROOT = Path(os.environ.get("MUSE_MOTION_SOM_ROOT", r"L:\bibliotecas\SOM"))
 TRILHA_LIMPA_PADRAO = SOM_ROOT / "artlist_limpas" / "Adam Dib - Veils of Ruin_sem_assinatura.wav"
 
 SFX_MAP = {
@@ -252,11 +262,12 @@ def carregar_cenas(blocos_json: Path, voz_dir: Path) -> tuple[list[dict], float,
 
 
 def preparar_assets(cenas: list[dict], img_dir: Path, capa_l1: str, capa_l2: str):
-    f_ref = ImageFont.truetype(FONT_MONO, 30)
-    f_stamp = ImageFont.truetype(FONT_HEAD, 50)
-    f_capa = ImageFont.truetype(FONT_HEAD, 72)
-    f_sub = ImageFont.truetype(FONT_SUB, 42)
-    f_selo = ImageFont.truetype(FONT_MONO, 19)
+    # P0: fontes tolerantes — caminho ausente cai para DejaVu/load_default.
+    f_ref = carregar_fonte(FONT_MONO, 30)
+    f_stamp = carregar_fonte(FONT_HEAD, 50)
+    f_capa = carregar_fonte(FONT_HEAD, 72)
+    f_sub = carregar_fonte(FONT_SUB, 42)
+    f_selo = carregar_fonte(FONT_MONO, 19)
 
     tw, th = int(round(W * 1.12)), int(round(H * 1.12))
     img_paths = {}
@@ -388,16 +399,21 @@ def montar_audio_mix(cenas: list[dict], dur_total: float, proj_dir: Path, trilha
     ]
     sfx_tags = []
     for idx, (ts, key, vol) in enumerate(sfx_events):
-        p = SFX_MAP[key]
+        # P0: SFX ausente é pulado (antes quebrava o ffmpeg com arquivo inexistente).
+        p = SFX_MAP.get(key)
+        if p is None or not Path(p).exists():
+            continue
         cmd_m += ["-i", str(p)]
         ms = int(round(ts * 1000))
-        flt.append(f"[{2 + idx}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:1.6,volume={vol:.2f},adelay={ms}|{ms}[s{idx}]")
-        sfx_tags.append(f"[s{idx}]")
+        tag = f"s{len(sfx_tags)}"
+        flt.append(f"[{2 + len(sfx_tags)}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:1.6,volume={vol:.2f},adelay={ms}|{ms}[{tag}]")
+        sfx_tags.append(f"[{tag}]")
 
     flt.append(f"[voz][mus]{''.join(sfx_tags)}amix=inputs={2 + len(sfx_tags)}:duration=first:normalize=0,atrim=0:{dur_total:.3f}[mixout]")
     flt_path = proj_dir / "mix_filter.txt"
     flt_path.write_text(";\n".join(flt), encoding="utf-8")
-    cmd_m += ["-/filter_complex", str(flt_path), "-map", "[mixout]", "-c:a", "pcm_s16le", str(mix_raw)]
+    # P0: o flag antigo era inválido (barra antes de filter_complex) — o filtro está num arquivo.
+    cmd_m += ["-filter_complex_script", str(flt_path), "-map", "[mixout]", "-c:a", "pcm_s16le", str(mix_raw)]
     subprocess.run(cmd_m, check=True)
 
     audio_norm = proj_dir / "audio_norm_14lufs.m4a"

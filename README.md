@@ -173,5 +173,14 @@ python bin/stitch_and_master.py \
 
 ---
 
+## 🧪 Tests
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt  # ffmpeg/ffprobe are system deps
+.venv/bin/python -m pytest -q
+```
+
+`tests/` covers pure validators (ASCII reference names, 6-layer prompts, verbatim STYLE LOCK), natural segment ordering, `extract_frames` and `stitch_and_master` (real ffmpeg, synthetic fixtures), pure functions of the Vox/Cinematico engines, and Tinta engine project validation/render. Cinematico tests skip without `cv2`.
+
 ## 📄 License
 [MIT License](LICENSE) — free to use, adapt, and contribute.

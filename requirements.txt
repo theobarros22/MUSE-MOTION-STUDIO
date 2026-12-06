@@ -1,0 +1,6 @@
+# Dependências Python do MUSE-MOTION-STUDIO (testado com Python 3.12)
+# ffmpeg/ffprobe são dependências de sistema, não de pip — ver README.
+Pillow>=10.2
+numpy>=1.26
+opencv-python-headless>=4.9
+pytest>=8.0

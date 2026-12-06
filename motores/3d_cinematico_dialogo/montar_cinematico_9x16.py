@@ -22,20 +22,38 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-sys.path.insert(0, r"l:\vollare-studio")
-from vollare import entrega, qa
+# P0: caminho Windows só entra no sys.path se existir; `vollare` é
+# externo e tem fallback local (motores/vollare_compat.py).
+import os as _os
+for _p in (r"l:\vollare-studio", _os.environ.get("VOLLARE_STUDIO_PATH", "")):
+    if _p and Path(_p).exists() and _p not in sys.path:
+        sys.path.insert(0, _p)
+try:
+    from vollare import entrega, qa
+except ImportError:  # clone limpo / Linux / CI
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from vollare_compat import entrega, qa
+    from vollare_compat import carregar_fonte
+else:
+    from vollare_compat import carregar_fonte
 
 W, H, FPS = 1080, 1920, 30
 SC = 1.12
 BW, BH = int(W * SC), int(H * SC)
 XF = 0.60
 
-# Fontes serifa oficiais do Windows/repo (Cinzel/Georgia/Palatino)
-def _find_font(cands: list[str]) -> str:
+# Fontes serifa oficiais do Windows/repo (Cinzel/Georgia/Palatino).
+# Devolve None se nenhuma existir — carregar_fonte() resolve o fallback.
+def _find_font(cands: list[str]) -> str | None:
     for p in cands:
         if Path(p).exists():
             return p
-    return r"C:\Windows\Fonts\georgia.ttf"
+    return None
+
+
+def _fonte(caminho: str | None, tamanho: int):
+    """Carrega a fonte pedida ou cai para DejaVu/load_default (nunca quebra)."""
+    return carregar_fonte(caminho, tamanho)
 
 F_CIN = _find_font([
     r"l:\vollare-studio\super_motor\motores\explicador_dialogo\fonts\fontsource-cinzel-5.3.0\package\files\cinzel-latin-700-normal.woff",
@@ -52,7 +70,7 @@ F_SERIF_BOLD = _find_font([
     r"C:\Windows\Fonts\palab.ttf",
 ])
 
-SFX_DIR = Path(r"L:\bibliotecas\SOM\05_Transicoes_e_Impactos\SFX_Gratuitos_Pixabay")
+SFX_DIR = Path(_os.environ.get("MUSE_MOTION_SOM_ROOT", r"L:\bibliotecas\SOM")) / "05_Transicoes_e_Impactos" / "SFX_Gratuitos_Pixabay"
 SFX_MAP = {
     "bass_hit": SFX_DIR / "boom_cinematico.mp3",
     "drum_hit": SFX_DIR / "impacto_dramatico.mp3",
@@ -203,7 +221,7 @@ def _agrupar_legendas(words: list[dict], maxw: int = 4) -> list[list[dict]]:
 
 
 def _card_pergaminho(txt: str, size: int = 34) -> Image.Image:
-    fn = ImageFont.truetype(F_CIN, size)
+    fn = _fonte(F_CIN, size)
     d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
     w = int(d0.textlength(txt, font=fn))
     pad = 22
@@ -222,13 +240,13 @@ def _card_pergaminho(txt: str, size: int = 34) -> Image.Image:
 
 
 def _palavra_grande(txt: str, size: int = 112) -> Image.Image:
-    fn = ImageFont.truetype(F_CIN, size)
+    fn = _fonte(F_CIN, size)
     d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
     bb = d0.textbbox((0, 0), txt, font=fn)
     w, h = bb[2] - bb[0], bb[3] - bb[1]
     if w > W - 140:
         size = int(size * (W - 140) / max(1, w))
-        fn = ImageFont.truetype(F_CIN, size)
+        fn = _fonte(F_CIN, size)
         bb = d0.textbbox((0, 0), txt, font=fn)
         w, h = bb[2] - bb[0], bb[3] - bb[1]
     M = 64
@@ -247,7 +265,7 @@ def _palavra_grande(txt: str, size: int = 112) -> Image.Image:
 
 
 def _rotulo_ia() -> Image.Image:
-    fn = ImageFont.truetype(F_SERIF, 24)
+    fn = _fonte(F_SERIF, 24)
     d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
     tx = "ILUSTRAÇÕES E VOZES GERADAS POR IA"
     w = int(d0.textlength(tx, font=fn))
@@ -393,7 +411,8 @@ def _montar_audio(falas: list[dict], dur_total: float, proj_dir: Path, trilha: P
     flt.append(f"[voz][mus]{''.join(sfx_tags)}amix=inputs={2 + len(sfx_tags)}:duration=first:normalize=0,atrim=0:{dur_total:.3f}[mixout]")
     flt_path = proj_dir / "mix_filter.txt"
     flt_path.write_text(";\n".join(flt), encoding="utf-8")
-    cmd_m += ["-/filter_complex", str(flt_path), "-map", "[mixout]", "-c:a", "pcm_s16le", str(mix_raw)]
+    # P0: o flag antigo era inválido (barra antes de filter_complex) — o filtro está num arquivo.
+    cmd_m += ["-filter_complex_script", str(flt_path), "-map", "[mixout]", "-c:a", "pcm_s16le", str(mix_raw)]
     subprocess.run(cmd_m, check=True)
 
     entrega.normalizar_audio_aac(str(mix_raw), str(audio_norm), alvo_lufs=-14.0, tp_max=-1.9)
@@ -417,7 +436,7 @@ def main() -> int:
 
     doc, falas, shots, words, dur_total = _carregar_timeline(proj_dir / "roteiro_dialogo.json", voz_dir)
     blocos_leg = _agrupar_legendas(words, maxw=4)
-    fl_font = ImageFont.truetype(F_SERIF, 60)
+    fl_font = _fonte(F_SERIF, 60)
     rot_ia = _rotulo_ia()
     cards = {s["cena"]: _card_pergaminho(s["ref"], 32) for s in shots}
     pal_final = _palavra_grande(doc.get("palavra_final", "ESTÁ ESCRITO."), 106)

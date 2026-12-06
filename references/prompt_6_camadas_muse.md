@@ -12,7 +12,7 @@
 10-second vertical 9:16 video (or 16:9 widescreen). [Resumo de 1 frase da cena].
 
 [2. STYLE LOCK & IDENTITY]
-[Cole aqui o STYLE LOCK escolhido de estilos_vollare_muse.md — NUNCA altere uma palavra entre segmentos do mesmo vídeo].
+[Cole aqui o STYLE LOCK escolhido de `references/estilos_2d_desenho_muse.md` (modos 2D) ou `references/estilos_3d_animacao_muse.md` (modos 2.5D/3D) — NUNCA altere uma palavra entre segmentos do mesmo vídeo].
 Character / Subject (copy verbatim across all segments): [idade, silhueta, cabelo, roupa exata com cor/tecido, objeto na mão].
 
 [3. SETTING & LIGHTING]

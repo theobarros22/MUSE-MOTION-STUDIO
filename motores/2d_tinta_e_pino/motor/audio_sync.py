@@ -29,7 +29,7 @@ def mixar_eventos_sfx(
 ) -> Path:
     """
     Mixa voz + trilha limpa (com fade-out suave e volume contido) + SFX reais da biblioteca.
-    Normaliza a saída para -14 LUFS (-1.5 dBTP).
+    Normaliza a saída para -14 LUFS (-1.9 dBTP, padrão da SKILL.md).
     """
     validos: List[Tuple[float, Path, float]] = []
     for t_s, tipo, ganho_db in eventos:
@@ -73,7 +73,7 @@ def mixar_eventos_sfx(
     n_in = len(mix_labels)
     filtros.append(
         f"{''.join(mix_labels)}amix=inputs={n_in}:duration=first:normalize=0,"
-        f"loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
+        f"loudnorm=I=-14:TP=-1.9:LRA=11[aout]"
     )
     cmd += [
         "-filter_complex",

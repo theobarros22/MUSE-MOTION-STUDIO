@@ -21,6 +21,21 @@ from motor.compositor import aplicar_chicote
 from motor.legendas import desenhar_legenda
 
 
+def validar_projeto(mod: Any, pasta_projeto: Path) -> None:
+    """Valida o contrato mínimo de producao.py com erro claro (antes: KeyError cru)."""
+    faltando = [a for a in ("TOMADAS", "FPS", "TAMANHO_SAIDA") if not hasattr(mod, a)]
+    if faltando:
+        raise ValueError(f"Projeto inválido {pasta_projeto}: producao.py sem {', '.join(faltando)}")
+    if not isinstance(mod.TOMADAS, (list, tuple)) or not mod.TOMADAS:
+        raise ValueError(f"Projeto inválido {pasta_projeto}: TOMADAS deve ser uma lista não vazia")
+    for i, tom in enumerate(mod.TOMADAS):
+        for chave in ("duracao", "enquadramento"):
+            if chave not in tom:
+                raise ValueError(f"Projeto inválido {pasta_projeto}: TOMADAS[{i}] sem '{chave}'")
+        if float(tom["duracao"]) <= 0:
+            raise ValueError(f"Projeto inválido {pasta_projeto}: TOMADAS[{i}]['duracao'] deve ser > 0")
+
+
 def carregar_modulo_projeto(pasta_projeto: Path) -> Any:
     arq = pasta_projeto / "producao.py"
     if not arq.exists():
@@ -29,6 +44,7 @@ def carregar_modulo_projeto(pasta_projeto: Path) -> Any:
     mod = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
     spec.loader.exec_module(mod)
+    validar_projeto(mod, pasta_projeto)
     return mod
 
 
@@ -198,9 +214,12 @@ def main() -> None:
         )
 
         video_mudo = saida / "video_mudo.mp4"
+        # P0: lista.txt tem nomes relativos (t01.mp4) — o concat precisa
+        # rodar com cwd=pasta_tom, senão o ffmpeg não acha os arquivos.
         subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lista_txt), "-c", "copy", str(video_mudo)],
             check=True,
+            cwd=str(pasta_tom),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )

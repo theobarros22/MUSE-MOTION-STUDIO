@@ -43,3 +43,10 @@ Criar animações **2D** (desenho, papel, colagem), **2.5D** (pintura cinematogr
 4. **Gerar no Muse (`media.generate_video`):** Bloco 1 gera `snapshot_id`; blocos 2..N usam `resume_from_snapshot_id` (sem reenviar referência) para manter continuidade.
 5. **QA Visual (`bin/extract_frames.py`):** Extrair frames + folha de contato e auditar bordas de corte (`±1s`) antes de montar.
 6. **Pós-Produção & Master (`bin/stitch_and_master.py` ou `motores/`):** Concatenar blocos, mixar vozes PT-BR + trilha limpa em **`-14.0 LUFS / -1.9 dBTP`** e exportar `*_REELS_LEVE.mp4` (`720×1280`, 1 passada).
+
+## Testes
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt  # ffmpeg/ffprobe são de sistema
+.venv/bin/python -m pytest -q
+```
+`tests/` cobre validadores (nome ASCII, prompt 6 camadas, STYLE LOCK), ordenação natural, `extract_frames` e `stitch_and_master` (ffmpeg real, fixtures sintéticas), funções puras dos motores Vox/Cinematico e validação/render do motor Tinta. Testes do Cinematico dão skip sem `cv2`. Não commite `.venv/`.
