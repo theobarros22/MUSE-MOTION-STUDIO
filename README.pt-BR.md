@@ -1,0 +1,152 @@
+<div align="center">
+
+# 🎬 MUSE-MOTION-STUDIO
+
+**Super Skill + Motores de Animação `2D`, `2.5D` e `3D` adaptados ao Meta Muse (`media.generate_video`)**
+
+[![English](https://img.shields.io/badge/Lang-English-blue?style=for-the-badge)](README.md)
+[![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
+[![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
+
+`2D Desenho & Papel` · `2.5D Parallax Chiaroscuro` · `3D Estilizado & Clay` · `Blocos de 10s + resume_from_snapshot_id` · `QA Visual + -14 LUFS`
+
+Criado por **Theo Barros — Vollare Intelligence**
+
+</div>
+
+---
+
+## 🖼️ Vitrine Real dos Estilos Produzidos (`2D` · `2.5D` · `3D`)
+
+### 🎨 Eixo `2D` — Colagem Editorial Vox `9:16`, Desenho & Folha de Personagens
+
+| Colagem Editorial Vox `9:16` (10 Cenas) | Capa Editorial `9:16` | Folha de Personagens 2D |
+| :---: | :---: | :---: |
+| ![Colagem Vox 9:16](assets/showcase/showcase_2d_vox_colagem.jpg) | ![Capa Vox 9:16](assets/showcase/showcase_2d_vox_capa.jpg) | ![Personagens 2D](assets/showcase/showcase_2d_personagens.webp) |
+
+### 🎞️ Eixo `2.5D` — Pintura Sacra Chiaroscuro + Parallax 3D + Diálogo com Personagens
+
+| Diálogo Dramático (*A Tentação no Deserto*) | Sombrio Épico (*A Crucificação*) | Clímax Emocional (*Ele chorou — João 11*) |
+| :---: | :---: | :---: |
+| ![Chiaroscuro 2.5D Diálogo](assets/showcase/showcase_25d_chiaroscuro_dialogo.jpg) | ![Chiaroscuro 2.5D Épico](assets/showcase/showcase_25d_sombrio_epico.jpg) | ![Cena Lázaro 2.5D](assets/showcase/showcase_25d_lazaro.webp) |
+
+---
+
+## 🧠 Arquitetura: Projetado para os Limites Reais do Meta Muse
+
+Construído com o padrão **Thin Center (`SKILL.md`) + Referências Sob Demanda (`references/`) + Scripts Determinísticos (`bin/` e `motores/`)**, o `MUSE-MOTION-STUDIO` resolve na prática os 4 gargalos reais do `media.generate_video`:
+
+```mermaid
+flowchart LR
+    A[1. Escolher Modo<br/>2D / 2.5D / 3D] --> B[2. Roteiro e Decupagem<br/>Blocos de 8-10s]
+    B --> C[3. Prompt 6 Camadas<br/>STYLE LOCK + Motion]
+    C --> D[4. Meta Muse<br/>media.generate_video<br/>resume_from_snapshot_id]
+    D --> E[5. QA Visual<br/>bin/extract_frames.py]
+    E --> F[6. Montagem e Master<br/>bin/stitch_and_master.py<br/>-14.0 LUFS / Reels 9:16]
+```
+
+| Limite Real do Meta Muse | Como o `MUSE-MOTION-STUDIO` Resolve |
+|---|---|
+| **Limite duro de ~10s por clipe** | Quebra vídeos longos em blocos de 8–10s conectados via `resume_from_snapshot_id` + concatenação limpa em `ffmpeg`. |
+| **Não aceita áudio de entrada** | Gera atuação visual + som ambiente no Muse e injeta narração/diálogo PT-BR + trilha limpa na pós em **`-14.0 LUFS / -1.9 dBTP`**. |
+| **Erro HTTP 400 em nomes com acento** | Impõe nomes de arquivo de referência **100% ASCII** (`ref_c01.jpg`) antes do upload. |
+| **Face-lock fotográfico fraco** | Usa ficha literal fixa (copy-paste) + estilos `2D`/`2.5D`/`3D` onde a identidade visual permanece estável do começo ao fim. |
+
+---
+
+## 🎛️ Os 6 Modos Oficiais (`2D` · `2.5D` · `3D`)
+
+| Eixo | Modo | Estilo Visual | Ideal Para | Motor Local Incluso |
+|---|---|---|---|---|
+| **2D** | `2D-PAPEL` | Recorte em papel Canson fosco stop-motion (`12 fps`, pinos FK rígidos, zero JibJab, zero borda branca) | Clipes musicais, personagens fofos | `references/estilos_2d_desenho_muse.md` |
+| **2D** | `2D-TINTA` | Nanquim preto no papel creme (`#F4ECD8`), bonecos articulados por pinos 2D, 1 cor de destaque | Explicadores rápidos, humor, história | `motores/2d_tinta_e_pino/` |
+| **2D** | `2D-VOX` | Papel kraft (`#C9A26B`), gravuras P&B, setas vermelhas e marca-texto amarelo | Curiosidades bíblicas, fatos virais, docs | `motores/2d_vox_colagem/montar_vox_biblico_9x16.py` |
+| **2.5D** | `2.5D-CHIAROSCURO` | Pintura a óleo Caravaggio / Doré + parallax 3D, raios volumétricos, poeira, legenda colorida por falante, silêncio + eco | Histórias bíblicas com diálogo e mistérios sombrios | `motores/3d_cinematico_dialogo/montar_cinematico_9x16.py` |
+| **3D** | `3D-CINEMA` | Animação 3D estilizada pintada (iluminação Arcane / Pixar, profundidade de campo, curvas suaves) | Curtas animados, fábulas, trailers | `references/estilos_3d_animacao_muse.md` |
+| **3D** | `3D-CLAY` | Stop-motion 3D em massinha/clay e feltro artesanal (`12 fps`, iluminação macro acolhedora) | Histórias táteis e intimistas | `references/estilos_3d_animacao_muse.md` |
+
+---
+
+## 📝 Exemplos Completos Prontos para Copiar no Meta Muse
+
+### Exemplo 1 — `2.5D-CHIAROSCURO` (Segmento 1 de 3 — 10s Vertical `9:16`)
+```text
+[1. FORMAT & DURATION]
+10-second vertical 9:16 video. Dramatic twilight confrontation in the barren Judean desert.
+
+[2. STYLE LOCK & IDENTITY]
+Dark classical chiaroscuro oil painting brought to life in 2.5D cinematic motion, Caravaggio and Gustave Dore aesthetic, painterly brushwork, volumetric golden-white sacred light piercing obsidian shadows, floating dust motes, slow 3D parallax drift.
+Character (verbatim across all segments): A dignified bearded first-century Galilean man in a weathered sand-colored linen robe, calm exhausted eyes lit softly by warm golden-white rim light.
+
+[3. SETTING & LIGHTING]
+Rocky Judean wilderness at dusk under bruised indigo storm clouds. Warm golden horizon glow behind the man; deep cold shadows in the rocky foreground.
+
+[4. TIMED ACTION BEATS (0-10s)]
+0-3s: The man kneels quietly among rough desert stones, breathing slowly as golden dust drifts through the air.
+3-7s: A tall hooded black faceless shadow silhouette edged only by thin cold silver rim-light steps slowly into the left edge of the frame, extending a dark hand toward the stones.
+7-10s: The man raises his head calmly without fear; warm golden light intensifies gently around his eyes, holding steady for transition.
+
+[5. CAMERA & MOTION LANGUAGE]
+Medium-wide shot transitioning via slow deliberate push-in (no handheld shake), revealing 3D parallax depth between foreground rocks and distant mountains.
+
+[6. AMBIENT SOUND & STRICT CONSTRAINTS]
+Ambient sound cue: Low dry desert wind, subtle distant rumble.
+STRICT CONSTRAINTS: Keep bottom 25% dark and uncluttered for serif subtitles. Strictly NO text, NO letters, NO numbers, NO watermarks, NO horns or red skin on the shadow figure, NO face morphing.
+```
+
+> **Dica para o Segmento 2 (`10–20s`):** passe o `resume_from_snapshot_id` retornado pelo Segmento 1 (sem reenviar a imagem de referência) e comece o prompt declarando continuação exata do mesmo personagem, roupa, iluminação e estilo.
+
+### Exemplo 2 — `2D-PAPEL` (10s Vertical `9:16` Stop-Motion `12 fps`)
+```text
+[1. FORMAT & DURATION]
+10-second vertical 9:16 handcrafted paper-cutout stop-motion animation at 12fps ("on twos").
+
+[2. STYLE LOCK & IDENTITY]
+Matte Canson colored paper cutouts with short crisp dark drop shadows (2-3px, #2a1608) and subtle paper grain. Rounded chibi characters with warm skin paper, two small vertical black oval eyes (no white sclera), soft rosy cheeks, NO nose, clean burgundy open-mouth cutouts. Rigid paper-puppet joint motion hinged at elbow and heel.
+Character: Acoustic guitarist in ochre paper jacket and dark brown paper boots seated on a wooden paper stool holding a terracotta paper guitar.
+
+[3. SETTING & LIGHTING]
+Cozy warm studio room expanded vertically in 9:16 with clear wall space at the top and full wooden floor visible at the bottom showing both boots. Soft overhead tungsten light.
+
+[4. TIMED ACTION BEATS (0-10s)]
+0-3s: Right forearm pivots rigidly at the elbow pin strumming straight guitar strings while the right boot toe lifts on the upbeat.
+3-7s: Boot taps cleanly flat to the floor on each beat; character blinks for 2 frames and opens burgundy paper mouth singing happily.
+7-10s: Gentle head nod in rhythm, holding clean frame at the end.
+
+[5. CAMERA & MOTION LANGUAGE]
+Locked-off static front camera (tripod), authentic 12fps stop-motion cadence with tiny 0.35px handmade paper micro-jitter.
+
+[6. AMBIENT SOUND & STRICT CONSTRAINTS]
+Ambient sound cue: Warm acoustic guitar strum and soft wooden floor foot tap.
+STRICT CONSTRAINTS: Strictly NO photographic faces pasted on cartoon bodies (no JibJab), NO thick white sticker outline, NO rubbery warping of guitar strings, NO text, NO watermarks.
+```
+
+---
+
+## ⚡ Como Usar em 30 Segundos
+
+### 1. Importar no Meta Muse / MuseLink / Muse Portal
+Adicione a URL do repositório diretamente como Skill:
+```text
+https://github.com/theobarros22/MUSE-MOTION-STUDIO
+```
+Ou cole [`SKILL.md`](SKILL.md) no chat do Muse e diga:
+> *"Ative a skill `muse-motion-studio` no modo `2.5D-CHIAROSCURO` (ou `2D-PAPEL` / `2D-VOX` / `3D-CINEMA`) e crie um Reels `9:16` de 30 segundos (3 blocos de 10s) sobre [seu tema]."*
+
+### 2. QA Visual e Masterização Local (`ffmpeg` + Python 3.10+)
+```bash
+# 1. Extrair frames e gerar folha de contato QA antes de aprovar
+python bin/extract_frames.py ./segmentos --por-clipe 3
+
+# 2. Concatenar blocos de 10s + mixar narração PT-BR e trilha limpa (-14.0 LUFS)
+python bin/stitch_and_master.py \
+  --pasta ./segmentos \
+  --voz narracao.wav \
+  --trilha trilha.wav \
+  --saida final_REELS_LEVE.mp4
+```
+
+---
+
+## 📄 Licença
+[MIT License](LICENSE) — livre para uso, adaptação e contribuição.

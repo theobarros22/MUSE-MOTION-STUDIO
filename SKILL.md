@@ -1,7 +1,7 @@
 ---
 name: "muse-motion-studio"
-description: "Super Skill oficial de animação 2D, 2.5D e 3D adaptada ao Meta Muse (media.generate_video) + motores determinísticos em Python. Cobre 2D (Banda de Papel 12fps/Marionete FK, Tinta & Pino Retrô, Colagem Editorial Vox), 2.5D (Cinematográfico Chiaroscuro com parallax/diálogo) e 3D (Animação 3D Estilizada Cinema & Clay/Stop-Motion), com blocos de 10s (resume_from_snapshot_id), QA visual por frames e masterização PT-BR (-14 LUFS)."
-version: "1.0.0"
+description: "Super Skill oficial de animação 2D, 2.5D e 3D adaptada ao Meta Muse (media.generate_video) + motores determinísticos. | Production 2D, 2.5D & 3D animation skill for Meta Muse with 6-layer prompts, 10s resume_from_snapshot_id continuity, frame QA & -14 LUFS mastering. | 专为 Meta Muse 打造的 2D/2.5D/3D 动画超级技能：六段式提示词、10秒分段接续、抽帧质检与混音母带。"
+version: "1.1.0"
 author: "Theo Barros — Vollare Intelligence"
 tags:
   - meta-muse
