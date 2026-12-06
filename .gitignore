@@ -21,3 +21,4 @@ _qa_frames/
 *.webp
 !assets/showcase/*.jpg
 !assets/showcase/*.webp
+!assets/showcase/*.gif

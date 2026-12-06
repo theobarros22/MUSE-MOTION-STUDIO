@@ -7,7 +7,8 @@
 [![English](https://img.shields.io/badge/Lang-English-blue?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
-[![Testes](https://img.shields.io/badge/Testes-70%20Passando-brightgreen?style=for-the-badge)](#-testes)
+[![CI](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml)
+[![Testes](https://img.shields.io/badge/Testes-78%20Passando-brightgreen?style=for-the-badge)](#-testes)
 
 `2D Papel, Tinta & Clássico` · `2.5D Parallax Chiaroscuro` · `3D Pixar & Clay` · `Live-Action 24fps` · `3×10s resume_from_snapshot_id` · `QA Visual + -14 LUFS`
 
@@ -18,6 +19,12 @@ Criado por **Theo Barros — Vollare Intelligence**
 ---
 
 ## 🖼️ Vitrine Real dos Estilos Produzidos (`2D` · `2.5D` · `3D`)
+
+### 🎥 Prévias Animadas Lado a Lado (Vídeos Reais do Meta Muse, `9:16` @ `24 fps`)
+
+| `2D-CLASSICO` vs. `3D-CINEMA` Pixar (*Dois Patinhos*) | `REALISTA-ACAO` vs. `3D-CINEMA` Pixar (*Perseguição no Telhado*) |
+| :---: | :---: |
+| ![Prévia Animada 2D vs Pixar Patinhos](assets/showcase/preview_patinhos_2d_vs_pixar.gif) | ![Prévia Animada Live-Action vs Pixar Ação](assets/showcase/preview_acao_realista_vs_pixar.gif) |
 
 ### 🎨 Eixo `2D` — Colagem Editorial Vox `9:16`, Desenho & Folha de Personagens
 
@@ -166,8 +173,18 @@ https://github.com/theobarros22/MUSE-MOTION-STUDIO
 Ou cole [`SKILL.md`](SKILL.md) no chat do Muse e diga:
 > *"Ative a skill `muse-motion-studio` no modo `2.5D-CHIAROSCURO` (ou `2D-PAPEL` / `2D-VOX` / `3D-CINEMA`) e crie um Reels `9:16` de 30 segundos (3 blocos de 10s) sobre [seu tema]."*
 
-### 2. QA Visual e Masterização Local (`ffmpeg` + Python 3.10+)
+### 2. Gerador CLI de Prompts, QA Visual e Masterização Local (`ffmpeg` + Python 3.10+)
 ```bash
+# 0. Gerar e validar prompt em 6 camadas a partir de qualquer um dos 8 modos oficiais
+python bin/build_prompt.py --listar-modos
+python bin/build_prompt.py \
+  --modo 3D-CINEMA \
+  --tema "Dois patinhos pulando em poça arco-íris" \
+  --personagem "Lili com laço vermelho de bolinhas e Bento com boné azul" \
+  --segmento 1/3 \
+  --referencia ref_c01.jpg \
+  --saida prompt_seg1.txt
+
 # 1. Extrair frames e gerar folha de contato QA antes de aprovar
 python bin/extract_frames.py ./segmentos --por-clipe 3
 

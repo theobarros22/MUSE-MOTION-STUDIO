@@ -7,7 +7,8 @@
 [![English](https://img.shields.io/badge/Lang-English-blue?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
-[![测试](https://img.shields.io/badge/Tests-70%20Passing-brightgreen?style=for-the-badge)](#-自动化测试)
+[![CI](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml)
+[![测试](https://img.shields.io/badge/Tests-78%20Passing-brightgreen?style=for-the-badge)](#-自动化测试)
 
 `2D 剪纸/水墨/手绘` · `2.5D 明暗油画视差` · `3D 皮克斯与黏土` · `写实电影 24fps` · `3×10秒分段接续` · `抽帧质检 + -14 LUFS 母带`
 
@@ -18,6 +19,12 @@
 ---
 
 ## 🖼️ 真实成片视觉展厅（`2D` · `2.5D` · `3D`）
+
+### 🎥 动态实拍双屏对比预览（Meta Muse 真实生成，`9:16` @ `24 fps`）
+
+| `2D-CLASSICO` 对比 `3D-CINEMA` 皮克斯（《两只小鸭》） | `REALISTA-ACAO` 对比 `3D-CINEMA` 皮克斯（天台动作追逐） |
+| :---: | :---: |
+| ![动态对比 两只小鸭 2D vs 皮克斯](assets/showcase/preview_patinhos_2d_vs_pixar.gif) | ![动态对比 写实 vs 皮克斯 动作电影](assets/showcase/preview_acao_realista_vs_pixar.gif) |
 
 ### 🎨 `2D` 轴 — Vox 杂志拼贴 (`9:16`)、手绘水墨与角色设定表
 
@@ -166,8 +173,18 @@ https://github.com/theobarros22/MUSE-MOTION-STUDIO
 或直接将 [`SKILL.md`](SKILL.md) 粘贴到 Muse 对话框中，然后发送指令：
 > *"启用 `muse-motion-studio` 技能，使用 `2.5D-CHIAROSCURO`（或 `2D-PAPEL` / `2D-VOX` / `3D-CINEMA`）模式，为我规划并生成一条 30 秒 `9:16` 竖屏动画（拆成 3 个 10 秒分段），主题是：[你的主题]。"*
 
-### 2. 本地抽帧质检与母带导出（`ffmpeg` + Python 3.10+）
+### 2. 本地六段式提示词 CLI、抽帧质检与母带导出（`ffmpeg` + Python 3.10+）
 ```bash
+# 第零步：一键生成并校验六段式提示词（支持全部 8 种官方风格）
+python bin/build_prompt.py --listar-modos
+python bin/build_prompt.py \
+  --modo 3D-CINEMA \
+  --tema "Two ducklings splashing in a rainbow puddle" \
+  --personagem "Lili with red polka-dot bow and Bento with blue cap" \
+  --segmento 1/3 \
+  --referencia ref_c01.jpg \
+  --saida prompt_seg1.txt
+
 # 第一步：对所有 10 秒分段抽帧并生成视觉质检拼图
 python bin/extract_frames.py ./segments --por-clipe 3
 
@@ -189,7 +206,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt  # 需系统�
 .venv/bin/python -m pytest -q
 ```
 
-`tests/` 覆盖 70 项自动化测试：ASCII 参考图命名、六段式提示词校验、`STYLE LOCK`、自然排序、抽帧与 `24 fps` 拼接混音（含 `--manter-ambiente`）以及各本地确定性引擎。
+`tests/` 覆盖 78 项自动化测试：ASCII 参考图命名、六段式提示词生成与校验（`bin/build_prompt.py`）、`STYLE LOCK`、自然排序、抽帧与 `24 fps` 拼接混音（含 `--manter-ambiente`）以及各本地确定性引擎。
 
 ---
 

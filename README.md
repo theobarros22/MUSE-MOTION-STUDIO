@@ -7,7 +7,8 @@
 [![English](https://img.shields.io/badge/Lang-English-blue?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
-[![Tests](https://img.shields.io/badge/Tests-70%20Passing-brightgreen?style=for-the-badge)](#-tests)
+[![CI](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/Tests-78%20Passing-brightgreen?style=for-the-badge)](#-tests)
 
 `2D Paper, Ink & Classic Cartoon` · `2.5D Chiaroscuro Parallax` · `3D Pixar & Clay` · `Live-Action 24fps` · `3×10s resume_from_snapshot_id` · `Frame QA + -14 LUFS`
 
@@ -18,6 +19,12 @@ Created by **Theo Barros — Vollare Intelligence**
 ---
 
 ## 🖼️ Real Production Showcase (`2D` · `2.5D` · `3D`)
+
+### 🎥 Live Side-by-Side Motion Previews (Real Meta Muse Outputs, `9:16` @ `24 fps`)
+
+| `2D-CLASSICO` vs. `3D-CINEMA` Pixar (*Two Ducklings*) | `REALISTA-ACAO` vs. `3D-CINEMA` Pixar (*Action Rooftop Chase*) |
+| :---: | :---: |
+| ![Live Motion 2D vs Pixar Ducklings](assets/showcase/preview_patinhos_2d_vs_pixar.gif) | ![Live Motion Live-Action vs Pixar Action](assets/showcase/preview_acao_realista_vs_pixar.gif) |
 
 ### 🎨 `2D` Axis — Editorial Paper Collage (`9:16`), Hand-Drawn Ink & Character Sheets
 
@@ -191,8 +198,18 @@ https://github.com/theobarros22/MUSE-MOTION-STUDIO
 Or paste [`SKILL.md`](SKILL.md) into Meta Muse chat and say:
 > *"Activate `muse-motion-studio` in mode `2.5D-CHIAROSCURO` (or `2D-PAPEL` / `2D-VOX` / `3D-CINEMA`) and plan a 30-second 9:16 video (3 × 10s segments) about [your topic]."*
 
-### 2. Local QA & Mastering (`ffmpeg` + Python 3.10+)
+### 2. Local CLI Prompt Builder, QA & Mastering (`ffmpeg` + Python 3.10+)
 ```bash
+# Step 0: Build & validate a 6-layer Meta Muse prompt from any of the 8 official modes
+python bin/build_prompt.py --listar-modos
+python bin/build_prompt.py \
+  --modo 3D-CINEMA \
+  --tema "Two ducklings splashing in a rainbow puddle" \
+  --personagem "Lili with red polka-dot bow and Bento with blue cap" \
+  --segmento 1/3 \
+  --referencia ref_c01.jpg \
+  --saida prompt_seg1.txt
+
 # Step 1: Extract frames & build visual QA contact sheet before approving
 python bin/extract_frames.py ./segments --por-clipe 3
 
