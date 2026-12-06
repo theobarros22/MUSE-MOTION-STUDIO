@@ -1,0 +1,20 @@
+# Estilos 3D & 2.5D de Animação — Presets Oficiais para Meta Muse
+
+Copie o bloco **STYLE LOCK** literalmente em todos os blocos de 10s do vídeo.
+
+---
+
+## 4. `3D-CHIAROSCURO` — Cinematográfico Chiaroscuro 3D com Diálogo (*"Ele chorou"* / *"O Diabo na Bíblia"*)
+- **Motor local incluso:** `motores/3d_cinematico_dialogo/montar_cinematico_9x16.py` (parallax 3D por profundidade, raios volumétricos, poeira flutuante, cartões em pergaminho, legenda colorida por personagem, silêncio dramático + eco cinematográfico, `-14.0 LUFS`).
+- **Quando usar:** Histórias bíblicas ou épicas com diálogos intensos e alto peso emocional.
+- **STYLE LOCK (Muse):**
+  > `Dark classical chiaroscuro oil painting brought to life in 2.5D/3D cinematic motion, Caravaggio and Gustave Dore sacred cinema aesthetic, painterly brushwork, volumetric golden-white sacred rays piercing obsidian shadows, floating dust motes, slow deliberate 3D parallax camera drift. Human characters have realistic proportions, detailed faces and hair (never faceless egg-heads). If an adversary shadow figure appears, strictly portray as a tall hooded black faceless silhouette with thin cold silver rim-light only (no red skin, no horns, no gold). Bottom 25% darkened for serif subtitles. Strictly NO text, NO letters, NO watermarks.`
+
+---
+
+## 5. `3D-ESTILIZADO` — Animação 3D Estilizada / Clay / Cinema para Muse
+- **Quando usar:** Histórias animadas 3D autorais, curtas infantis/família, fábulas, personagens carismáticos com iluminação de estúdio 3D (inspirado em cinema 3D estilizado / Arcane / stop-motion clay).
+- **Variante A — 3D Estilizado Pintado (Cinema / Arcane / Pixar):**
+  > `Stylized 3D animated film in vertical 9:16, hand-painted PBR textures, expressive big-shape character design with clear silhouette, cinematic three-point studio lighting with warm key light and subtle rim-light, shallow depth of field, smooth physical cloth and hair simulation, deliberate motion-design timing (anticipation, arc motion, clean ease-out settle). Bottom 25% darker/clean for subtitles. Strictly NO text, NO letters, NO watermarks.`
+- **Variante B — 3D Stop-Motion Clay / Feltro Artesanal:**
+  > `Tactile 3D miniature stop-motion animation in vertical 9:16, handcrafted sculpted clay and soft felt textures with subtle thumbprint imperfections, miniature diorama practical lighting with warm tungsten bulbs and shallow macro depth of field, charming 12fps stop-motion cadence. Bottom 25% uncluttered for subtitles. Strictly NO text, NO watermarks.`

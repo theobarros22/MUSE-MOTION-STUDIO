@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+.env
+.env.*
+_qa_frames/
+*.log
+
+# Bloqueia midias fora da vitrine oficial do README
+*.jpg
+*.jpeg
+*.png
+*.webp
+!assets/showcase/*.jpg
+!assets/showcase/*.webp
