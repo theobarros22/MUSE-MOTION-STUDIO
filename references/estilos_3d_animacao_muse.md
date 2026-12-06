@@ -20,3 +20,11 @@ Copie o bloco **STYLE LOCK** literalmente em todos os blocos de 10s do vídeo.
 - **Quando usar:** Storytelling aconchegante, curtas táteis, dioramas em miniatura.
 - **Variante B — 3D Stop-Motion Clay / Feltro Artesanal:**
   > `Tactile 3D miniature stop-motion animation in vertical 9:16, handcrafted sculpted clay and soft felt textures with subtle thumbprint imperfections, miniature diorama practical lighting with warm tungsten bulbs and shallow macro depth of field, charming 12fps stop-motion cadence. Bottom 25% uncluttered for subtitles. Strictly NO text, NO watermarks.`
+
+---
+
+## 7. `REALISTA-ACAO` — Cinema Live-Action Fotorealista (`24 fps` Ação / Drama)
+- **Validado em produção real no Meta Muse:** Testes *"Filme de Ação"* (perseguição no telhado ao pôr do sol, 10s) e *"A Luz Que Fica"* (3×10s encadeados via `resume_from_snapshot_id`, fotógrafo na catedral → noivos sob vitral → foto no álbum).
+- **Quando usar:** Trailers, cenas de ação, dramas emocionantes ou comparações A/B (mesmo roteiro gerado em Live-Action vs. `3D-CINEMA` Pixar).
+- **STYLE LOCK (Muse):**
+  > `Photorealistic 35mm cinema live-action in vertical 9:16 at native 24fps, anamorphic lens depth of field, dramatic golden-hour or chiaroscuro practical lighting, volumetric atmosphere and floating dust/sparks, physically grounded camera tracking (deliberate dolly/gimbal motion, zero artificial jitter), rich filmic color grade. Keep bottom 25% darker/uncluttered for subtitles. Strictly NO text, NO letters, NO numbers, NO watermarks.`

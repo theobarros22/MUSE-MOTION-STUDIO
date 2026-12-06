@@ -10,7 +10,7 @@ import montar_vox_biblico_9x16 as vox
 
 def test_repo_root_aponta_para_raiz_do_repo():
     assert (vox.REPO_ROOT / "SKILL.md").exists()
-    assert vox.REPO_ROOT.name == "muse-motion-studio"
+    assert vox.REPO_ROOT.name.lower() == "muse-motion-studio"
 
 
 def test_import_nao_exige_vollare():

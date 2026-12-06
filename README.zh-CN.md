@@ -7,8 +7,9 @@
 [![English](https://img.shields.io/badge/Lang-English-blue?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
+[![测试](https://img.shields.io/badge/Tests-70%20Passing-brightgreen?style=for-the-badge)](#-自动化测试)
 
-`2D 剪纸与水墨动画` · `2.5D 明暗油画视差` · `3D 风格化与定格黏土` · `10秒分段 + resume_from_snapshot_id` · `抽帧质检 + -14 LUFS 响度母带`
+`2D 剪纸/水墨/手绘` · `2.5D 明暗油画视差` · `3D 皮克斯与黏土` · `写实电影 24fps` · `3×10秒分段接续` · `抽帧质检 + -14 LUFS 母带`
 
 由 **Theo Barros — Vollare Intelligence** 打造
 
@@ -29,6 +30,36 @@
 | 戏剧对白（《旷野受试探》） | 暗黑历史史诗（《十字架真相》） | 情感高潮（《耶稣哭了》） |
 | :---: | :---: | :---: |
 | ![Chiaroscuro 2.5D 对白](assets/showcase/showcase_25d_chiaroscuro_dialogo.jpg) | ![Chiaroscuro 2.5D 史诗](assets/showcase/showcase_25d_sombrio_epico.jpg) | ![拉撒路 2.5D 镜头](assets/showcase/showcase_25d_lazaro.webp) |
+
+### 🎬 动作电影实测 — 同一场戏，双风格对比（`9:16`，10 秒 @ `24 fps`）
+
+| 写实电影动作（高空飞跃） | 迪士尼皮克斯风（3D 风格化飞跃） |
+| :---: | :---: |
+| ![写实动作飞跃](assets/showcase/showcase_acao_realista_salto.jpg) | ![皮克斯动作飞跃](assets/showcase/showcase_acao_pixar_salto.jpg) |
+
+| 写实主角特写 | 皮克斯主角特写 |
+| :---: | :---: |
+| ![写实主角特写](assets/showcase/showcase_acao_realista_heroi.jpg) | ![皮克斯主角特写](assets/showcase/showcase_acao_pixar_heroi.jpg) |
+
+同一场落日天台追逐戏，分别用写实电影（`REALISTA-ACAO`）与皮克斯 3D（`3D-CINEMA`）模式生成。画面由 `bin/extract_frames.py` 在 4.8s（飞跃）与 8.5s（特写）抽取，原片均为 `720×1280 @ 24 fps`（H.264 + AAC），已通过解码验证。
+
+### 🐥 `2D` 经典手绘 vs. `3D` 皮克斯 — 同故事双世界（`9:16`，10 秒 @ `24 fps`）
+
+| `2D-CLASSICO` 经典绘本手绘（《两只小鸭》） | `3D-CINEMA` 皮克斯毛发与布光（《两只小鸭》） |
+| :---: | :---: |
+| ![两只小鸭 2D 手绘](assets/showcase/showcase_patinhos_2d.jpg) | ![两只小鸭 3D 皮克斯](assets/showcase/showcase_patinhos_pixar.jpg) |
+
+同一对角色（红波点蝴蝶结莉莉与蓝帽子本托）在彩虹水洼欢跳——实测证明仅替换 `[2. STYLE LOCK]` 区块，即可让 Meta Muse 在经典 2D 水彩动画与 3D 皮克斯质感之间精准切换。
+
+### 🎞️ `30秒` 三段连续叙事（`3 × 10秒` `resume_from_snapshot_id` 实测 — 《留住的光》）
+
+**写实明暗电影版（`3 × 10s = 30s`，`720×1280 @ 24 fps`）：**
+![留住的光 30秒 写实三段连续](assets/showcase/showcase_luz_realista_30s.jpg)
+
+**皮克斯 3D 风格版（`3 × 10s = 30s`，`720×1280 @ 24 fps`）：**
+![留住的光 30秒 皮克斯三段连续](assets/showcase/showcase_luz_pixar_30s.jpg)
+
+三条 10 秒 Meta Muse 视频首尾接续（`SEG 1：教堂摄影师举镜 → SEG 2：花窗金光下的新郎新娘 → SEG 3：落入复古相册的成片`），在写实与皮克斯两种风格下均保持了服装、金色体积光与情绪的 30 秒连贯性。
 
 ---
 
@@ -54,16 +85,18 @@ flowchart LR
 
 ---
 
-## 🎛️ 六大官方动画模式（`2D` · `2.5D` · `3D`）
+## 🎛️ 八大官方动画模式（`2D` · `2.5D` · `3D` · `写实电影`）
 
 | 维度 | 模式代号 | 视觉风格 | 适用场景 | 内置本地引擎 |
 |---|---|---|---|---|
 | **2D** | `2D-PAPEL` | 哑光卡纸定格剪纸动画（`12 fps` 一拍二、刚性关节木偶、零贴纸白边、零真人抠头） | 音乐短视频、可爱角色演出 | `references/estilos_2d_desenho_muse.md` |
 | **2D** | `2D-TINTA` | 复古米黄纸黑墨水 2D 剪影关节动画，单一点缀色（绯红/赭黄） | 知识科普、历史故事、幽默短片 | `motores/2d_tinta_e_pino/` |
 | **2D** | `2D-VOX` | 牛皮纸底纹 (`#C9A26B`) + 黑白版画剪贴 + 绯红箭头与荧光黄高亮 | 纪录片风解说、冷知识、热点解析 | `motores/2d_vox_colagem/montar_vox_biblico_9x16.py` |
+| **2D** | `2D-CLASSICO` | 经典 2D 绘本手绘卡通（清晰墨线 + 水彩背景，`24 fps`） | 儿童故事、音乐寓言、高表现力 2D | `references/estilos_2d_desenho_muse.md` |
 | **2.5D** | `2.5D-CHIAROSCURO` | 卡拉瓦乔/多雷明暗法油画 + 3D 深度视差、体积光、微尘、分角色彩色字幕、高潮静默与回声 | 史诗对白、宗教/历史深度故事 | `motores/3d_cinematico_dialogo/montar_cinematico_9x16.py` |
 | **3D** | `3D-CINEMA` | 风格化手绘质感 3D 电影（双城之战/皮克斯级三点布光、浅景深、自然缓动） | 原创动画短片、预告片、寓言故事 | `references/estilos_3d_animacao_muse.md` |
 | **3D** | `3D-CLAY` | 3D 微缩定格黏土与毛毡手工质感（`12 fps`、暖色微距布光） | 治愈系叙事、手工风短片 | `references/estilos_3d_animacao_muse.md` |
+| **电影** | `REALISTA-ACAO` | 35mm 写实电影实拍质感（`24 fps`、变形宽银幕景深、黄金时刻/明暗布光） | 动作追逐、情感短片、风格 A/B 对比 | `references/estilos_3d_animacao_muse.md` |
 
 ---
 
@@ -138,13 +171,25 @@ https://github.com/theobarros22/MUSE-MOTION-STUDIO
 # 第一步：对所有 10 秒分段抽帧并生成视觉质检拼图
 python bin/extract_frames.py ./segments --por-clipe 3
 
-# 第二步：无损对齐拼接 + 混入配音与配乐（-14.0 LUFS 标准）
+# 第二步：保持 Muse 原生 24fps 拼接 + 混入配音、配乐与原生环境声（-14.0 LUFS 标准）
 python bin/stitch_and_master.py \
   --pasta ./segments \
   --voz voiceover.wav \
   --trilha soundtrack.wav \
+  --manter-ambiente \
   --saida final_REELS_LEVE.mp4
 ```
+
+---
+
+## 🧪 自动化测试
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt  # 需系统安装 ffmpeg/ffprobe
+.venv/bin/python -m pytest -q
+```
+
+`tests/` 覆盖 70 项自动化测试：ASCII 参考图命名、六段式提示词校验、`STYLE LOCK`、自然排序、抽帧与 `24 fps` 拼接混音（含 `--manter-ambiente`）以及各本地确定性引擎。
 
 ---
 

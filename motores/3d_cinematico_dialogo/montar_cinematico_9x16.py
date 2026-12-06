@@ -22,12 +22,11 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-# P0: caminho Windows só entra no sys.path se existir; `vollare` é
-# externo e tem fallback local (motores/vollare_compat.py).
+# P0: caminho externo só entra via VOLLARE_STUDIO_PATH; fallback local em motores/vollare_compat.py.
 import os as _os
-for _p in (r"l:\vollare-studio", _os.environ.get("VOLLARE_STUDIO_PATH", "")):
-    if _p and Path(_p).exists() and _p not in sys.path:
-        sys.path.insert(0, _p)
+_vpath = _os.environ.get("VOLLARE_STUDIO_PATH", "").strip()
+if _vpath and Path(_vpath).exists() and _vpath not in sys.path:
+    sys.path.insert(0, _vpath)
 try:
     from vollare import entrega, qa
 except ImportError:  # clone limpo / Linux / CI

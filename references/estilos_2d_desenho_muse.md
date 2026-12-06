@@ -27,3 +27,11 @@ Copie o bloco **STYLE LOCK** literalmente em todos os blocos de 10s do vídeo.
 - **Quando usar:** Documentários curtos, fatos bíblicos, história, política e ciência em 9:16.
 - **STYLE LOCK (Muse):**
   > `Vertical 9:16 editorial paper-collage 2D animation in Vox documentary style on textured aged kraft paper (#C9A26B) with subtle editorial grid lines, torn cream parchment strips (#F6EFE2), antique black-and-white halftone engraving cutouts with crisp white scissor-cut borders and realistic paper drop shadows, masking tape corners, bold crimson red (#C41E24) animated editorial arrows/circles/slashes, and golden-yellow (#FAD640) highlighter reveals. Tactile paper-slide motion. Bottom 25% clean aged kraft paper for subtitles. Strictly NO text, NO letters, NO numbers, NO watermarks.`
+
+---
+
+## 4. `2D-CLASSICO` — Desenho 2D Clássico Ilustrado (Livro Infantil / Aquarela & Traço Limpo)
+- **Validado em produção real no Meta Muse:** Teste *"Dois Patinhos"* (Lili de laço vermelho de bolinhas + Bento de boné azul pulando em poça arco-íris, `720×1280 @ 24 fps`, `10.0s`).
+- **Quando usar:** Histórias infantis, fábulas musicais, curtas de animação 2D expressiva com personagens fofos e cenários pintados à mão.
+- **STYLE LOCK (Muse):**
+  > `Classic 2D hand-drawn storybook cartoon animation in vertical 9:16 at smooth 24fps, crisp expressive dark-ink character outlines, vibrant hand-painted watercolor and gouache backgrounds, soft sunlit color palette, lively squash-and-stretch anticipation and joyful facial acting, clean uncluttered bottom 25% for subtitles. Strictly NO 3D plastic shading, NO text, NO letters, NO watermarks.`

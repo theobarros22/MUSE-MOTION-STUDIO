@@ -1,7 +1,8 @@
 # Limites Técnicos do Meta Muse, Protocolo de QA e Padrão de Áudio Vollare
 
 ## 1. Limites Reais do `media.generate_video` (Nunca Ocultar do Usuário)
-1. **Duração rígida (~10s por chamada):** Não peça 30s num único prompt — o modelo comprime tudo em 10s e estraga o ritmo. Divida em blocos de 8–10s + `resume_from_snapshot_id` + concatenação em `ffmpeg`.
+- **Telemetria verificada em 10 vídeos reais gerados no Meta Muse (`ffprobe`):** saída nativa em **`720×1280` (`9:16`)**, **`24 fps`** exatos (`24/1`), **`10.0s`** exatos por chamada, codec H.264 + AAC com áudio ambiente nativo. Por isso `bin/stitch_and_master.py` usa **`--fps 24` por padrão** (evita trepidação de pulldown 24→30) e oferece **`--manter-ambiente`** para preservar o som ambiente nativo do Muse por baixo da narração PT-BR.
+1. **Duração rígida (~10s por chamada):** Não peça 30s num único prompt — o modelo comprime tudo em 10s e estraga o ritmo. Divida em blocos de 8–10s + `resume_from_snapshot_id` + concatenação em `ffmpeg`. *(Validado em produção com 3×10s = 30s contínuos em "A Luz Que Fica" — tanto em Live-Action quanto em 3D Pixar.)*
 2. **Sem entrada de áudio:** O Muse não aceita MP3/WAV na entrada. Ele gera som ambiente opcional por texto. **Toda narração PT-BR, vozes de personagens (ElevenLabs) e trilha limpa Artlist entram na pós-produção (`bin/stitch_and_master.py`).**
 3. **Nomes de arquivo ASCII obrigatórios:** Ao enviar imagem de referência, use apenas `a-z`, `0-9`, `_` e `-` (ex.: `ref_c01.jpg`). Acentos ou espaços geram **HTTP 400** no upload.
 4. **Consistência de rosto (face-lock):** O Muse não garante 100% de fidelidade facial em fotos realistas. Contorne com:

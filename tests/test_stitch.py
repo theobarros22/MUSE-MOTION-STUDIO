@@ -69,3 +69,32 @@ def test_stitch_resolucao_1080(tmp_path, pasta_segmentos):
     assert sm.main(["--pasta", str(pasta_segmentos), "--saida", str(saida),
                     "--resolucao", "1080:1920"]) == 0
     assert _resolucao(saida) == (1080, 1920)
+
+
+def test_stitch_fps_padrao_24(tmp_path, pasta_segmentos):
+    saida = tmp_path / "final24.mp4"
+    assert sm.main(["--pasta", str(pasta_segmentos), "--saida", str(saida)]) == 0
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", str(saida)],
+        capture_output=True, text=True, check=True,
+    )
+    assert r.stdout.strip() == "24/1"
+
+
+def test_stitch_fps_invalido_retorna_2(tmp_path, pasta_segmentos):
+    saida = tmp_path / "final.mp4"
+    assert sm.main(["--pasta", str(pasta_segmentos), "--saida", str(saida), "--fps", "0"]) == 2
+
+
+def test_stitch_manter_ambiente_com_voz(tmp_path, pasta_segmentos):
+    voz = tmp_path / "voz.wav"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+         "sine=frequency=440:duration=0.6", "-c:a", "pcm_s16le", str(voz)],
+        check=True,
+    )
+    saida = tmp_path / "final_amb.mp4"
+    assert sm.main(["--pasta", str(pasta_segmentos), "--saida", str(saida),
+                    "--voz", str(voz), "--manter-ambiente", "--vol-ambiente", "0.2"]) == 0
+    assert saida.exists() and saida.stat().st_size > 1000

@@ -1,4 +1,4 @@
-"""Montador reutilizável Vox Colagem 9:16 nativo para a série bíblica (10 vídeos virais).
+r"""Montador reutilizável Vox Colagem 9:16 nativo para a série bíblica (10 vídeos virais).
 
 Uso:
   # 1. Pré-verificação visual obrigatória ANTES do render (1 quadro por cena + Frame 0 capa)
@@ -412,8 +412,8 @@ def montar_audio_mix(cenas: list[dict], dur_total: float, proj_dir: Path, trilha
     flt.append(f"[voz][mus]{''.join(sfx_tags)}amix=inputs={2 + len(sfx_tags)}:duration=first:normalize=0,atrim=0:{dur_total:.3f}[mixout]")
     flt_path = proj_dir / "mix_filter.txt"
     flt_path.write_text(";\n".join(flt), encoding="utf-8")
-    # P0: o flag antigo era inválido (barra antes de filter_complex) — o filtro está num arquivo.
-    cmd_m += ["-filter_complex_script", str(flt_path), "-map", "[mixout]", "-c:a", "pcm_s16le", str(mix_raw)]
+    # Compatível com FFmpeg 6, 7 e 8+ (onde -filter_complex_script foi removido).
+    cmd_m += ["-filter_complex", ";".join(flt), "-map", "[mixout]", "-c:a", "pcm_s16le", str(mix_raw)]
     subprocess.run(cmd_m, check=True)
 
     audio_norm = proj_dir / "audio_norm_14lufs.m4a"

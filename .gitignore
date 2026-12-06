@@ -11,6 +11,8 @@ __pycache__/
 .env.*
 _qa_frames/
 *.log
+*.bundle
+*.pdf
 
 # Bloqueia midias fora da vitrine oficial do README
 *.jpg

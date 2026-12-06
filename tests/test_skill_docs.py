@@ -7,8 +7,11 @@ REPO = Path(__file__).resolve().parents[1]
 
 def test_modos_da_skill_existem_nas_referencias():
     skill = (REPO / "SKILL.md").read_text(encoding="utf-8")
-    modos = re.findall(r"`(2D-[A-Z]+|2\.5D-[A-Z]+|3D-[A-Z]+)`", skill)
-    assert set(modos) == {"2D-PAPEL", "2D-TINTA", "2D-VOX", "2.5D-CHIAROSCURO", "3D-CINEMA", "3D-CLAY"}
+    modos = re.findall(r"`(2D-[A-Z]+|2\.5D-[A-Z]+|3D-[A-Z]+|REALISTA-[A-Z]+)`", skill)
+    assert set(modos) == {
+        "2D-PAPEL", "2D-TINTA", "2D-VOX", "2D-CLASSICO",
+        "2.5D-CHIAROSCURO", "3D-CINEMA", "3D-CLAY", "REALISTA-ACAO",
+    }
     estilos_2d = (REPO / "references" / "estilos_2d_desenho_muse.md").read_text(encoding="utf-8")
     estilos_3d = (REPO / "references" / "estilos_3d_animacao_muse.md").read_text(encoding="utf-8")
     for modo in modos:

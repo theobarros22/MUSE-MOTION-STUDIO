@@ -7,8 +7,9 @@
 [![English](https://img.shields.io/badge/Lang-English-blue?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
+[![Testes](https://img.shields.io/badge/Testes-70%20Passando-brightgreen?style=for-the-badge)](#-testes)
 
-`2D Desenho & Papel` · `2.5D Parallax Chiaroscuro` · `3D Estilizado & Clay` · `Blocos de 10s + resume_from_snapshot_id` · `QA Visual + -14 LUFS`
+`2D Papel, Tinta & Clássico` · `2.5D Parallax Chiaroscuro` · `3D Pixar & Clay` · `Live-Action 24fps` · `3×10s resume_from_snapshot_id` · `QA Visual + -14 LUFS`
 
 Criado por **Theo Barros — Vollare Intelligence**
 
@@ -30,7 +31,7 @@ Criado por **Theo Barros — Vollare Intelligence**
 | :---: | :---: | :---: |
 | ![Chiaroscuro 2.5D Diálogo](assets/showcase/showcase_25d_chiaroscuro_dialogo.jpg) | ![Chiaroscuro 2.5D Épico](assets/showcase/showcase_25d_sombrio_epico.jpg) | ![Cena Lázaro 2.5D](assets/showcase/showcase_25d_lazaro.webp) |
 
-### 🎬 Teste de Filme de Ação — Mesma Cena, Dois Estilos (`9:16`, 10s)
+### 🎬 Teste de Filme de Ação — Mesma Cena, Dois Estilos (`9:16`, 10s @ `24 fps`)
 
 | Live-Action Cinematográfico (Salto Realista) | Estilo Disney Pixar (Salto 3D Estilizado) |
 | :---: | :---: |
@@ -40,7 +41,25 @@ Criado por **Theo Barros — Vollare Intelligence**
 | :---: | :---: |
 | ![Ação Herói Realista](assets/showcase/showcase_acao_realista_heroi.jpg) | ![Ação Herói Pixar](assets/showcase/showcase_acao_pixar_heroi.jpg) |
 
-Mesma perseguição no telhado ao pôr do sol, gerada nos dois modos — live-action fotorrealista e 3D estilizado Pixar (`3D-CINEMA`). Frames extraídos aos 4,8s (salto) e 8,5s (herói) com `bin/extract_frames.py`; os clipes completos de 10s são 720×1280, H.264 + AAC, com decode verificado.
+Mesma perseguição no telhado ao pôr do sol, gerada nos dois modos — live-action fotorrealista (`REALISTA-ACAO`) e 3D estilizado Pixar (`3D-CINEMA`). Frames extraídos aos 4,8s (salto) e 8,5s (herói) com `bin/extract_frames.py`; os clipes completos de 10s são `720×1280 @ 24 fps`, H.264 + AAC, com decode verificado.
+
+### 🐥 `2D` Clássico vs. `3D` Pixar — Mesma História, Dois Mundos (`9:16`, 10s @ `24 fps`)
+
+| `2D-CLASSICO` Desenho Ilustrado (*Dois Patinhos*) | `3D-CINEMA` Pixar Pelos & Luz de Estúdio (*Dois Patinhos*) |
+| :---: | :---: |
+| ![Dois Patinhos 2D Clássico](assets/showcase/showcase_patinhos_2d.jpg) | ![Dois Patinhos 3D Pixar](assets/showcase/showcase_patinhos_pixar.jpg) |
+
+Mesmos personagens (Lili de laço vermelho de bolinhas e Bento de boné azul) pulando na poça arco-íris — provando como trocar APENAS o bloco `[2. STYLE LOCK]` alterna o Meta Muse com precisão entre desenho 2D em aquarela e animação 3D estilo Pixar.
+
+### 🎞️ Continuidade `30s` em 3 Blocos (`3 × 10s` via `resume_from_snapshot_id` — *A Luz Que Fica*)
+
+**Live-Action Chiaroscuro (`3 × 10s = 30s`, `720×1280 @ 24 fps`):**
+![A Luz Que Fica 30s Live-Action](assets/showcase/showcase_luz_realista_30s.jpg)
+
+**3D Estilizado Pixar (`3 × 10s = 30s`, `720×1280 @ 24 fps`):**
+![A Luz Que Fica 30s Pixar](assets/showcase/showcase_luz_pixar_30s.jpg)
+
+Três gerações encadeadas de 10 segundos no Meta Muse (`SEG 1: Fotógrafo na catedral → SEG 2: Noivos sob luz dourada dos vitrais → SEG 3: Foto impressa no álbum de couro`), mantendo figurino, luz dourada e atmosfera em todos os 30 segundos nos dois estilos.
 
 ---
 
@@ -66,16 +85,18 @@ flowchart LR
 
 ---
 
-## 🎛️ Os 6 Modos Oficiais (`2D` · `2.5D` · `3D`)
+## 🎛️ Os 8 Modos Oficiais (`2D` · `2.5D` · `3D` · `Live-Action`)
 
 | Eixo | Modo | Estilo Visual | Ideal Para | Motor Local Incluso |
 |---|---|---|---|---|
 | **2D** | `2D-PAPEL` | Recorte em papel Canson fosco stop-motion (`12 fps`, pinos FK rígidos, zero JibJab, zero borda branca) | Clipes musicais, personagens fofos | `references/estilos_2d_desenho_muse.md` |
 | **2D** | `2D-TINTA` | Nanquim preto no papel creme (`#F4ECD8`), bonecos articulados por pinos 2D, 1 cor de destaque | Explicadores rápidos, humor, história | `motores/2d_tinta_e_pino/` |
 | **2D** | `2D-VOX` | Papel kraft (`#C9A26B`), gravuras P&B, setas vermelhas e marca-texto amarelo | Curiosidades bíblicas, fatos virais, docs | `motores/2d_vox_colagem/montar_vox_biblico_9x16.py` |
+| **2D** | `2D-CLASSICO` | Desenho 2D clássico ilustrado com traço limpo e fundos em aquarela (`24 fps`) | Histórias infantis, fábulas musicais | `references/estilos_2d_desenho_muse.md` |
 | **2.5D** | `2.5D-CHIAROSCURO` | Pintura a óleo Caravaggio / Doré + parallax 3D, raios volumétricos, poeira, legenda colorida por falante, silêncio + eco | Histórias bíblicas com diálogo e mistérios sombrios | `motores/3d_cinematico_dialogo/montar_cinematico_9x16.py` |
 | **3D** | `3D-CINEMA` | Animação 3D estilizada pintada (iluminação Arcane / Pixar, profundidade de campo, curvas suaves) | Curtas animados, fábulas, trailers | `references/estilos_3d_animacao_muse.md` |
 | **3D** | `3D-CLAY` | Stop-motion 3D em massinha/clay e feltro artesanal (`12 fps`, iluminação macro acolhedora) | Histórias táteis e intimistas | `references/estilos_3d_animacao_muse.md` |
+| **Cinema** | `REALISTA-ACAO` | Cinema live-action 35mm fotorrealista (`24 fps`, lente anamórfica, luz dourada ou chiaroscuro) | Cenas de ação, dramas, testes A/B | `references/estilos_3d_animacao_muse.md` |
 
 ---
 
@@ -150,13 +171,25 @@ Ou cole [`SKILL.md`](SKILL.md) no chat do Muse e diga:
 # 1. Extrair frames e gerar folha de contato QA antes de aprovar
 python bin/extract_frames.py ./segmentos --por-clipe 3
 
-# 2. Concatenar blocos de 10s + mixar narração PT-BR e trilha limpa (-14.0 LUFS)
+# 2. Concatenar blocos de 10s (24 fps nativo) + mixar narração PT-BR, trilha e ambiente do Muse (-14.0 LUFS)
 python bin/stitch_and_master.py \
   --pasta ./segmentos \
   --voz narracao.wav \
   --trilha trilha.wav \
+  --manter-ambiente \
   --saida final_REELS_LEVE.mp4
 ```
+
+---
+
+## 🧪 Testes
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt  # ffmpeg/ffprobe são de sistema
+.venv/bin/python -m pytest -q
+```
+
+`tests/` valida nomes ASCII, prompts em 6 camadas, `STYLE LOCK`, ordenação natural, `extract_frames`, `stitch_and_master` (`24 fps` nativo + `--manter-ambiente`) e funções puras dos motores locais.
 
 ---
 

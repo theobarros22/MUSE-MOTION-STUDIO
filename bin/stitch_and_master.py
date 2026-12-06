@@ -60,6 +60,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--voz", type=Path, default=None, help="Audio de narracao/dialogo PT-BR opcional")
     ap.add_argument("--trilha", type=Path, default=None, help="Trilha musical limpa opcional (sem marca d'agua)")
     ap.add_argument("--vol-trilha", type=_vol_trilha_tipo, default=0.14)
+    ap.add_argument("--fps", type=int, default=24, help="FPS final (padrao 24, nativo do Meta Muse; use 30 para motores 30fps)")
+    ap.add_argument("--manter-ambiente", action="store_true", help="Mixa o som ambiente nativo do Muse por baixo da voz/trilha")
+    ap.add_argument("--vol-ambiente", type=_vol_trilha_tipo, default=0.25, help="Volume do som ambiente nativo do Muse quando --manter-ambiente estiver ativo (0..1)")
     ap.add_argument("--resolucao", type=_resolucao_tipo, default="720:1280", help="Resolucao final (720:1280 p/ Reels leve ou 1080:1920)")
     return ap
 
@@ -72,6 +75,8 @@ def _validar_arquivos(args: argparse.Namespace) -> str | None:
         return f"Arquivo de voz não encontrado: {args.voz}"
     if args.trilha is not None and not args.trilha.is_file():
         return f"Arquivo de trilha não encontrado: {args.trilha}"
+    if args.fps <= 0 or args.fps > 120:
+        return f"--fps inválido: {args.fps} (esperado entre 1 e 120)"
     if shutil.which("ffmpeg") is None:
         return "ffmpeg não encontrado no PATH"
     return None
@@ -101,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         subprocess.run([
             "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista),
-            "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps=30,format=yuv420p",
+            "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={args.fps},format=yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "1800k", "-bufsize", "3600k",
             "-c:a", "aac", "-b:a", "192k",
             str(vid_concat),
@@ -119,6 +124,9 @@ def main(argv: list[str] | None = None) -> int:
             flt = []
             idx = 1
             tags = []
+            if args.manter_ambiente:
+                flt.append(f"[0:a]aresample=48000,aformat=channel_layouts=stereo,volume={args.vol_ambiente:.2f}[amb]")
+                tags.append("[amb]")
             if args.voz:
                 cmd += ["-i", str(args.voz)]
                 flt.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[voz]")
@@ -129,8 +137,8 @@ def main(argv: list[str] | None = None) -> int:
                 flt.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={args.vol_trilha:.2f}[mus]")
                 tags.append("[mus]")
                 idx += 1
-            if len(tags) == 2:
-                flt.append("[voz][mus]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.9:LRA=7[aout]")
+            if len(tags) >= 2:
+                flt.append(f"{''.join(tags)}amix=inputs={len(tags)}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.9:LRA=7[aout]")
             else:
                 flt.append(f"{tags[0]}loudnorm=I=-14:TP=-1.9:LRA=7[aout]")
             cmd += [
