@@ -35,3 +35,11 @@ Copie o bloco **STYLE LOCK** literalmente em todos os blocos de 10s do vídeo.
 - **Quando usar:** Histórias infantis, fábulas musicais, curtas de animação 2D expressiva com personagens fofos e cenários pintados à mão.
 - **STYLE LOCK (Muse):**
   > `Classic 2D hand-drawn storybook cartoon animation in vertical 9:16 at smooth 24fps, crisp expressive dark-ink character outlines, vibrant hand-painted watercolor and gouache backgrounds, soft sunlit color palette, lively squash-and-stretch anticipation and joyful facial acting, clean uncluttered bottom 25% for subtitles. Strictly NO 3D plastic shading, NO text, NO letters, NO watermarks.`
+
+---
+
+## 5. `2D-PIXEL` — Pixel Art Iluminada em Camadas (Estilo *PixelCore* — 16-bit / Deferred 2D Light)
+- **Inspiração incorporada:** `xikhar/pixelcore` (MIT) — composição por 6 famílias (`PLANE | SHAPE | FORM | MATERIAL | LIGHT | MOTION`), iluminação direcional coerente, rampas de cor intencionais, clusters nítidos (≥2 px, sem ruído granulado) e escala inteira sem blur (`--pixel-crisp` no `bin/stitch_and_master.py`).
+- **Quando usar:** Loops hipnóticos, jogos/trailers retrô, cenas noturnas com luz volumétrica em pixel art, histórias nostálgicas 16-bit.
+- **STYLE LOCK (Muse):**
+  > `Lit layered 16-bit pixel art animation in vertical 9:16 at crisp whole-pixel timing, distinct foreground-midground-background parallax depth planes, deliberate limited color ramps with computed directional key light, glowing practical lamps, soft volumetric light shafts, cast contact shadows, clean pixel clusters (2px+ marks, zero blurry upscaling, zero stray noise speckle). Bottom 25% darker/clean for subtitles. Strictly NO smooth vector gradients, NO photoreal faces, NO text, NO letters, NO watermarks.`

@@ -8,7 +8,7 @@
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
 [![CI](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml)
-[![Testes](https://img.shields.io/badge/Testes-78%20Passando-brightgreen?style=for-the-badge)](#-testes)
+[![Testes](https://img.shields.io/badge/Testes-84%20Passando-brightgreen?style=for-the-badge)](#-testes)
 
 `2D Papel, Tinta & Clássico` · `2.5D Parallax Chiaroscuro` · `3D Pixar & Clay` · `Live-Action 24fps` · `3×10s resume_from_snapshot_id` · `QA Visual + -14 LUFS`
 
@@ -92,15 +92,17 @@ flowchart LR
 
 ---
 
-## 🎛️ Os 8 Modos Oficiais (`2D` · `2.5D` · `3D` · `Live-Action`)
+## 🎛️ Os 10 Modos Oficiais (`2D` · `2.5D` · `3D` · `Live-Action`)
 
-| Eixo | Modo | Estilo Visual | Ideal Para | Motor Local Incluso |
+| Eixo | Modo | Estilo Visual | Ideal Para | Motor / Referência |
 |---|---|---|---|---|
 | **2D** | `2D-PAPEL` | Recorte em papel Canson fosco stop-motion (`12 fps`, pinos FK rígidos, zero JibJab, zero borda branca) | Clipes musicais, personagens fofos | `references/estilos_2d_desenho_muse.md` |
 | **2D** | `2D-TINTA` | Nanquim preto no papel creme (`#F4ECD8`), bonecos articulados por pinos 2D, 1 cor de destaque | Explicadores rápidos, humor, história | `motores/2d_tinta_e_pino/` |
 | **2D** | `2D-VOX` | Papel kraft (`#C9A26B`), gravuras P&B, setas vermelhas e marca-texto amarelo | Curiosidades bíblicas, fatos virais, docs | `motores/2d_vox_colagem/montar_vox_biblico_9x16.py` |
 | **2D** | `2D-CLASSICO` | Desenho 2D clássico ilustrado com traço limpo e fundos em aquarela (`24 fps`) | Histórias infantis, fábulas musicais | `references/estilos_2d_desenho_muse.md` |
+| **2D** | `2D-PIXEL` | Pixel art 16-bit iluminada em camadas (6 famílias PixelCore + escala `--pixel-crisp`) | Loops retrô, trailers 16-bit, mundos iluminados | `references/estilos_2d_desenho_muse.md` |
 | **2.5D** | `2.5D-CHIAROSCURO` | Pintura a óleo Caravaggio / Doré + parallax 3D, raios volumétricos, poeira, legenda colorida por falante, silêncio + eco | Histórias bíblicas com diálogo e mistérios sombrios | `motores/3d_cinematico_dialogo/montar_cinematico_9x16.py` |
+| **2.5D** | `2.5D-CARTOON3D` | Personagens 2D planos com contorno de nanquim em mundo 3D pintado (câmera deslizante + fórmula viral 6×10s) | Shorts virais de história/ciência (55–70s) | `references/formula_viral_e_pipeline.md` |
 | **3D** | `3D-CINEMA` | Animação 3D estilizada pintada (iluminação Arcane / Pixar, profundidade de campo, curvas suaves) | Curtas animados, fábulas, trailers | `references/estilos_3d_animacao_muse.md` |
 | **3D** | `3D-CLAY` | Stop-motion 3D em massinha/clay e feltro artesanal (`12 fps`, iluminação macro acolhedora) | Histórias táteis e intimistas | `references/estilos_3d_animacao_muse.md` |
 | **Cinema** | `REALISTA-ACAO` | Cinema live-action 35mm fotorrealista (`24 fps`, lente anamórfica, luz dourada ou chiaroscuro) | Cenas de ação, dramas, testes A/B | `references/estilos_3d_animacao_muse.md` |
@@ -188,13 +190,21 @@ python bin/build_prompt.py \
 # 1. Extrair frames e gerar folha de contato QA antes de aprovar
 python bin/extract_frames.py ./segmentos --por-clipe 3
 
-# 2. Concatenar blocos de 10s (24 fps nativo) + mixar narração PT-BR, trilha e ambiente do Muse (-14.0 LUFS)
+# 2. Concatenar blocos de 10s (24 fps nativo) + legenda SRT opcional, --pixel-crisp e ambiente do Muse (-14.0 LUFS)
 python bin/stitch_and_master.py \
   --pasta ./segmentos \
   --voz narracao.wav \
   --trilha trilha.wav \
+  --legenda legendas.srt \
   --manter-ambiente \
   --saida final_REELS_LEVE.mp4
+
+# 3. Auditoria automática de QA (quadros pretos, congelamentos e loudness -14 LUFS)
+python bin/qa_video.py final_REELS_LEVE.mp4 --json-out qa_report.json
+
+# Bônus: Fábrica em lote (gera pacotes de prompts 6 camadas + plano de 6 estágios)
+python bin/batch_factory.py --template > lote.json
+python bin/batch_factory.py --manifesto lote.json --saida-dir ./lote_out
 ```
 
 ---

@@ -63,6 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--fps", type=int, default=24, help="FPS final (padrao 24, nativo do Meta Muse; use 30 para motores 30fps)")
     ap.add_argument("--manter-ambiente", action="store_true", help="Mixa o som ambiente nativo do Muse por baixo da voz/trilha")
     ap.add_argument("--vol-ambiente", type=_vol_trilha_tipo, default=0.25, help="Volume do som ambiente nativo do Muse quando --manter-ambiente estiver ativo (0..1)")
+    ap.add_argument("--pixel-crisp", action="store_true", help="Usa escala nearest-neighbor (flags=neighbor) p/ preservar pixel art 100% nitida (estilo PixelCore)")
+    ap.add_argument("--legenda", type=Path, default=None, help="Arquivo .srt opcional p/ queimar legendas na zona segura inferior (estilo MoneyPrinterTurbo)")
     ap.add_argument("--resolucao", type=_resolucao_tipo, default="720:1280", help="Resolucao final (720:1280 p/ Reels leve ou 1080:1920)")
     return ap
 
@@ -75,6 +77,8 @@ def _validar_arquivos(args: argparse.Namespace) -> str | None:
         return f"Arquivo de voz não encontrado: {args.voz}"
     if args.trilha is not None and not args.trilha.is_file():
         return f"Arquivo de trilha não encontrado: {args.trilha}"
+    if args.legenda is not None and not args.legenda.is_file():
+        return f"Arquivo de legenda SRT não encontrado: {args.legenda}"
     if args.fps <= 0 or args.fps > 120:
         return f"--fps inválido: {args.fps} (esperado entre 1 e 120)"
     if shutil.which("ffmpeg") is None:
@@ -100,13 +104,21 @@ def main(argv: list[str] | None = None) -> int:
     lista = args.pasta / "_concat_list.txt"
     lista.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in segs) + "\n", encoding="utf-8")
 
-    # 1. Concatena UMA vez, COM áudio, e normaliza geometria/fps.
+    # 1. Concatena UMA vez, COM áudio, e normaliza geometria/fps (+ pixel-crisp / legenda SRT opcional).
     vid_concat = args.pasta / "_video_concat.mp4"
     w, h = parse_resolucao(args.resolucao)
+    scale_flags = ":flags=neighbor" if args.pixel_crisp else ""
+    vf_parts = [f"scale={w}:{h}:force_original_aspect_ratio=increase{scale_flags}", f"crop={w}:{h}", f"fps={args.fps}"]
+    if args.legenda is not None:
+        srt_esc = args.legenda.resolve().as_posix().replace(":", r"\:").replace("'", r"\'")
+        vf_parts.append(
+            f"subtitles='{srt_esc}':force_style='FontName=Arial,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=2,Alignment=2,MarginV=120'"
+        )
+    vf_parts.append("format=yuv420p")
     try:
         subprocess.run([
             "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista),
-            "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={args.fps},format=yuv420p",
+            "-vf", ",".join(vf_parts),
             "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "1800k", "-bufsize", "3600k",
             "-c:a", "aac", "-b:a", "192k",
             str(vid_concat),

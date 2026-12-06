@@ -7,11 +7,12 @@ import build_prompt as bp
 from validacao import style_lock_presente, validar_prompt_6_camadas
 
 
-def test_carregar_style_locks_tem_todos_os_8_modos():
+def test_carregar_style_locks_tem_todos_os_10_modos():
     modos = bp.carregar_style_locks()
     esperados = {
-        "2D-PAPEL", "2D-TINTA", "2D-VOX", "2D-CLASSICO",
-        "2.5D-CHIAROSCURO", "3D-CINEMA", "3D-CLAY", "REALISTA-ACAO",
+        "2D-PAPEL", "2D-TINTA", "2D-VOX", "2D-CLASSICO", "2D-PIXEL",
+        "2.5D-CHIAROSCURO", "2.5D-CARTOON3D",
+        "3D-CINEMA", "3D-CLAY", "REALISTA-ACAO",
     }
     assert set(modos.keys()) == esperados
     for codigo, info in modos.items():

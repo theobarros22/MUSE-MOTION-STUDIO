@@ -10,6 +10,7 @@ __pycache__/
 .env
 .env.*
 _qa_frames/
+_marketing_x/
 *.log
 *.bundle
 *.pdf

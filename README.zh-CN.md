@@ -8,7 +8,7 @@
 [![Português](https://img.shields.io/badge/Idioma-Portugu%C3%AAs-green?style=for-the-badge)](README.pt-BR.md)
 [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red?style=for-the-badge)](README.zh-CN.md)
 [![CI](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/theobarros22/MUSE-MOTION-STUDIO/actions/workflows/ci.yml)
-[![测试](https://img.shields.io/badge/Tests-78%20Passing-brightgreen?style=for-the-badge)](#-自动化测试)
+[![测试](https://img.shields.io/badge/Tests-84%20Passing-brightgreen?style=for-the-badge)](#-自动化测试)
 
 `2D 剪纸/水墨/手绘` · `2.5D 明暗油画视差` · `3D 皮克斯与黏土` · `写实电影 24fps` · `3×10秒分段接续` · `抽帧质检 + -14 LUFS 母带`
 
@@ -92,15 +92,17 @@ flowchart LR
 
 ---
 
-## 🎛️ 八大官方动画模式（`2D` · `2.5D` · `3D` · `写实电影`）
+## 🎛️ 十大官方动画模式（`2D` · `2.5D` · `3D` · `写实电影`）
 
-| 维度 | 模式代号 | 视觉风格 | 适用场景 | 内置本地引擎 |
+| 维度 | 模式代号 | 视觉风格 | 适用场景 | 内置本地引擎 / 参考 |
 |---|---|---|---|---|
 | **2D** | `2D-PAPEL` | 哑光卡纸定格剪纸动画（`12 fps` 一拍二、刚性关节木偶、零贴纸白边、零真人抠头） | 音乐短视频、可爱角色演出 | `references/estilos_2d_desenho_muse.md` |
 | **2D** | `2D-TINTA` | 复古米黄纸黑墨水 2D 剪影关节动画，单一点缀色（绯红/赭黄） | 知识科普、历史故事、幽默短片 | `motores/2d_tinta_e_pino/` |
 | **2D** | `2D-VOX` | 牛皮纸底纹 (`#C9A26B`) + 黑白版画剪贴 + 绯红箭头与荧光黄高亮 | 纪录片风解说、冷知识、热点解析 | `motores/2d_vox_colagem/montar_vox_biblico_9x16.py` |
 | **2D** | `2D-CLASSICO` | 经典 2D 绘本手绘卡通（清晰墨线 + 水彩背景，`24 fps`） | 儿童故事、音乐寓言、高表现力 2D | `references/estilos_2d_desenho_muse.md` |
+| **2D** | `2D-PIXEL` | 分层动态光照 16-bit 像素艺术（PixelCore 六族构图 + `--pixel-crisp` 像素锐利缩放） | 复古循环、像素光影、游戏预告 | `references/estilos_2d_desenho_muse.md` |
 | **2.5D** | `2.5D-CHIAROSCURO` | 卡拉瓦乔/多雷明暗法油画 + 3D 深度视差、体积光、微尘、分角色彩色字幕、高潮静默与回声 | 史诗对白、宗教/历史深度故事 | `motores/3d_cinematico_dialogo/montar_cinematico_9x16.py` |
+| **2.5D** | `2.5D-CARTOON3D` | 2D 扁平墨线卡通角色 + 手绘 3D 卡通世界（滑轨运镜 + 6×10秒爆款叙事公式） | 科普/历史 60 秒爆款短片 | `references/formula_viral_e_pipeline.md` |
 | **3D** | `3D-CINEMA` | 风格化手绘质感 3D 电影（双城之战/皮克斯级三点布光、浅景深、自然缓动） | 原创动画短片、预告片、寓言故事 | `references/estilos_3d_animacao_muse.md` |
 | **3D** | `3D-CLAY` | 3D 微缩定格黏土与毛毡手工质感（`12 fps`、暖色微距布光） | 治愈系叙事、手工风短片 | `references/estilos_3d_animacao_muse.md` |
 | **电影** | `REALISTA-ACAO` | 35mm 写实电影实拍质感（`24 fps`、变形宽银幕景深、黄金时刻/明暗布光） | 动作追逐、情感短片、风格 A/B 对比 | `references/estilos_3d_animacao_muse.md` |
@@ -188,13 +190,21 @@ python bin/build_prompt.py \
 # 第一步：对所有 10 秒分段抽帧并生成视觉质检拼图
 python bin/extract_frames.py ./segments --por-clipe 3
 
-# 第二步：保持 Muse 原生 24fps 拼接 + 混入配音、配乐与原生环境声（-14.0 LUFS 标准）
+# 第二步：保持 Muse 原生 24fps 拼接 + 可选 SRT 字幕、像素锐利缩放与环境声（-14.0 LUFS 标准）
 python bin/stitch_and_master.py \
   --pasta ./segments \
   --voz voiceover.wav \
   --trilha soundtrack.wav \
+  --legenda captions.srt \
   --manter-ambiente \
   --saida final_REELS_LEVE.mp4
+
+# 第三步：全自动视频质检（黑帧、定格冻结检测与 -14 LUFS 响度审计）
+python bin/qa_video.py final_REELS_LEVE.mp4 --json-out qa_report.json
+
+# 进阶：批量分镜工厂（一键生成多条视频的六段式提示词与 6 阶段流水线计划）
+python bin/batch_factory.py --template > batch.json
+python bin/batch_factory.py --manifesto batch.json --saida-dir ./batch_out
 ```
 
 ---
@@ -206,7 +216,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt  # 需系统�
 .venv/bin/python -m pytest -q
 ```
 
-`tests/` 覆盖 78 项自动化测试：ASCII 参考图命名、六段式提示词生成与校验（`bin/build_prompt.py`）、`STYLE LOCK`、自然排序、抽帧与 `24 fps` 拼接混音（含 `--manter-ambiente`）以及各本地确定性引擎。
+`tests/` 覆盖 84 项自动化测试：ASCII 参考图命名、六段式提示词生成与校验（`bin/build_prompt.py`）、批量工厂（`bin/batch_factory.py`）、自动视频质检（`bin/qa_video.py`）、`24 fps` 拼接混音（含 `--manter-ambiente`、`--pixel-crisp`、`--legenda`）以及各本地确定性引擎。
 
 ---
 
