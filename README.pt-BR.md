@@ -30,6 +30,18 @@ Criado por **Theo Barros — Vollare Intelligence**
 | :---: | :---: | :---: |
 | ![Chiaroscuro 2.5D Diálogo](assets/showcase/showcase_25d_chiaroscuro_dialogo.jpg) | ![Chiaroscuro 2.5D Épico](assets/showcase/showcase_25d_sombrio_epico.jpg) | ![Cena Lázaro 2.5D](assets/showcase/showcase_25d_lazaro.webp) |
 
+### 🎬 Teste de Filme de Ação — Mesma Cena, Dois Estilos (`9:16`, 10s)
+
+| Live-Action Cinematográfico (Salto Realista) | Estilo Disney Pixar (Salto 3D Estilizado) |
+| :---: | :---: |
+| ![Ação Salto Realista](assets/showcase/showcase_acao_realista_salto.jpg) | ![Ação Salto Pixar](assets/showcase/showcase_acao_pixar_salto.jpg) |
+
+| Close do Herói Live-Action | Close do Herói Pixar |
+| :---: | :---: |
+| ![Ação Herói Realista](assets/showcase/showcase_acao_realista_heroi.jpg) | ![Ação Herói Pixar](assets/showcase/showcase_acao_pixar_heroi.jpg) |
+
+Mesma perseguição no telhado ao pôr do sol, gerada nos dois modos — live-action fotorrealista e 3D estilizado Pixar (`3D-CINEMA`). Frames extraídos aos 4,8s (salto) e 8,5s (herói) com `bin/extract_frames.py`; os clipes completos de 10s são 720×1280, H.264 + AAC, com decode verificado.
+
 ---
 
 ## 🧠 Arquitetura: Projetado para os Limites Reais do Meta Muse

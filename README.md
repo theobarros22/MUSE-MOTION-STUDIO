@@ -30,6 +30,18 @@ Created by **Theo Barros — Vollare Intelligence**
 | :---: | :---: | :---: |
 | ![Chiaroscuro 2.5D Dialogue](assets/showcase/showcase_25d_chiaroscuro_dialogo.jpg) | ![Chiaroscuro 2.5D Epic](assets/showcase/showcase_25d_sombrio_epico.jpg) | ![Lazarus 2.5D Scene](assets/showcase/showcase_25d_lazaro.webp) |
 
+### 🎬 Action Film Test — Same Scene, Two Styles (`9:16`, 10s)
+
+| Live-Action Cinematic (Realistic Leap) | Disney Pixar Style (Stylized 3D Leap) |
+| :---: | :---: |
+| ![Action Realistic Leap](assets/showcase/showcase_acao_realista_salto.jpg) | ![Action Pixar Leap](assets/showcase/showcase_acao_pixar_salto.jpg) |
+
+| Live-Action Hero Close-Up | Pixar Hero Close-Up |
+| :---: | :---: |
+| ![Action Realistic Hero](assets/showcase/showcase_acao_realista_heroi.jpg) | ![Action Pixar Hero](assets/showcase/showcase_acao_pixar_heroi.jpg) |
+
+Same rooftop chase at sunset, generated in both modes — photorealistic live-action and stylized 3D Pixar (`3D-CINEMA`). Frames extracted at 4.8s (leap) and 8.5s (hero) with `bin/extract_frames.py`; full 10s test clips are 720×1280, H.264 + AAC, decode-verified.
+
 ---
 
 ## 🧠 Architecture: Built for Meta Muse's Real-World Limits
